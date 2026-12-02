@@ -1,0 +1,88 @@
+{
+  "apiVersion": 2,
+  "minHostVersion": "0.11.12",
+  "requiredCapabilities": [
+    "image.uiSlice"
+  ],
+  "id": "ai-canvas.ui-slice",
+  "name": "UI 切图再生",
+  "version": "0.6.16",
+  "description": "支持原图切分、图集引导和确认范围后的局部补绘。按 PSD2UI 命名整理层级，支持裁片去重和保留原位图文层序的 Photoshop 工作包。",
+  "category": "media",
+  "runtime": "javascript",
+  "entry": "main.js",
+  "permissions": [
+    "node.read",
+    "node.write",
+    "files.connected.read",
+    "files.output.create",
+    "ui.custom",
+    "models.read",
+    "models.invoke",
+    "settings.read",
+    "settings.write"
+  ],
+  "ui": {
+    "entry": "ui.js",
+    "integrity": "sha256-42cb0531c6aee44c1edd8a9f3076bb889bd2c0d101382b90d5f1517832c04bac",
+    "exports": {
+      "sliceDialog": "UiSliceDialog"
+    }
+  },
+  "contributes": {
+    "nodeTools": [
+      {
+        "id": "slice-image",
+        "title": "UI 切图再生",
+        "placements": [
+          "node-toolbar"
+        ],
+        "icon": "lucide:scan-line",
+        "dialog": {
+          "fields": [
+            {
+              "id": "sliceVisionModel",
+              "label": "识别模型",
+              "type": "model",
+              "modelCategories": [
+                "text"
+              ]
+            },
+            {
+              "id": "sliceImageModel",
+              "label": "生图模型",
+              "type": "model",
+              "modelCategories": [
+                "image"
+              ]
+            }
+          ],
+          "ui": "sliceDialog",
+          "presentation": "window"
+        },
+        "nodeTypes": [
+          "ai-image"
+        ],
+        "inputFields": [
+          "label"
+        ],
+        "resourceAccess": {
+          "self": true
+        },
+        "output": {
+          "mode": "create-node",
+          "nodeType": "ai-image",
+          "fields": [
+            "label",
+            "imageUrl",
+            "description",
+            "prompt",
+            "model",
+            "provider",
+            "uiSliceSource"
+          ]
+        }
+      }
+    ]
+  }
+}
