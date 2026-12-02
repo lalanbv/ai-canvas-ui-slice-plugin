@@ -1,3 +1,5 @@
 * text=auto eol=lf
 /manifest.json -text !eol whitespace=cr-at-eol
+/docs/licenses/AI-Canvas-Tauri-LICENSE.txt -text !eol whitespace=cr-at-eol
+*.cmd text eol=crlf
 *.zip binary
